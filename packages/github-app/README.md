@@ -2,6 +2,8 @@
 
 GitHub App integration for EPICON Guard.
 
+> **Ownership:** Transport-layer webhook handler. Relationship to `apps/guard-app` (Probot, v2 roadmap) is **undecided** — see [docs/decisions/github-app-vs-guard-app.md](../../docs/decisions/github-app-vs-guard-app.md).
+
 ## Shipped: webhook POST handler
 
 A zero-dependency Node HTTP service that hosts the canonical GitHub App webhook

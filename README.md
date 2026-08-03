@@ -47,9 +47,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: kaizencycle/epicon@v1
+      - uses: kaizencycle/epicon@v1.1
         with:
           mode: enforce
+          policy-ref: base
 ```
 
 **2. Open a PR with an intent block** in the description:

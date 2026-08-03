@@ -465,7 +465,10 @@ footer .spacer{flex:1}
     <span class="k">runs-on</span>: <span class="v">ubuntu-latest</span>
     <span class="k">steps</span>:
       - <span class="k">uses</span>: <span class="v">actions/checkout@v4</span>
-      - <span class="k">uses</span>: <span class="s">kaizencycle/epicon@v1</span></pre>
+      - <span class="k">uses</span>: <span class="s">kaizencycle/epicon@v1.1</span>
+        <span class="k">with</span>:
+          <span class="k">mode</span>: <span class="v">enforce</span>
+          <span class="k">policy-ref</span>: <span class="v">base</span></pre>
       </div>
       <div class="step">
         <div class="step-head"><span>2 · in your PR body</span><button class="copy-btn" data-copy="intent">copy</button></div>

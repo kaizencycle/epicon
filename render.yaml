@@ -1,10 +1,12 @@
-# Render Blueprint — EPICON Guard GitHub App webhook endpoint.
+# Render Blueprint — EPICON Guard GitHub App webhook endpoint (not live).
+
+# CNAME collision: epicon.mobius-substrate.com is already served by the static
+# site via GitHub Pages (website/CNAME). Do NOT map this Render service to that
+# hostname — use a distinct host (e.g. epicon-api.onrender.com) for webhooks.
 #
-# Hosts POST /api/github/webhook (see packages/github-app). The service binds
-# 0.0.0.0:$PORT and has zero runtime dependencies. After deploy, point the
-# GitHub App webhook URL at https://<service-host>/api/github/webhook (or the
-# custom domain epicon.mobius-substrate.com mapped to this service) and set
-# GITHUB_WEBHOOK_SECRET to the same secret configured on the GitHub App.
+# Hosts POST /api/github/webhook (see packages/github-app). packages/github-app
+# has zero runtime npm dependencies; apps/guard-app (Probot, v2 roadmap) is a
+# separate workspace with its own dependency tree.
 services:
   - type: web
     name: epicon-github-webhook

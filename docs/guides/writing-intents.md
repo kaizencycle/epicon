@@ -305,4 +305,4 @@ This example shows:
 
 🛡️ **Great intent publications create great engineering culture.**
 
-*Part of Mobius Systems | Built with Integrity*
+*Part of Mobius Substrate | Built with Integrity*

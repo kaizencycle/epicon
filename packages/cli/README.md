@@ -1,18 +1,14 @@
 # @epicon-guard/cli
 
-Command-line interface for EPICON Guard.
+**Not shipped.** This directory is roadmap scaffolding only — there is no `package.json` and it is not part of the npm/turbo workspace. See [README-ACTION.md](../../README-ACTION.md#roadmap) for planned surfaces.
 
-## Features
+## Planned features (not implemented)
 
 - Local intent validation
 - Offline operation
 - Git hooks integration
 - Intent template generation
 
-## Coming Soon
-
-This package is under active development as part of the EPICON Guard MVP.
-
 ## License
 
-CC0-1.0 - Part of Mobius Systems
+CC0-1.0 — Part of Mobius Substrate

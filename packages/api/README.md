@@ -1,8 +1,8 @@
 # @epicon-guard/api
 
-REST API for EPICON Guard.
+**Not shipped.** This directory is roadmap scaffolding only — there is no `package.json` and it is not part of the npm/turbo workspace. See [README-ACTION.md](../../README-ACTION.md#roadmap) for planned surfaces.
 
-## Features
+## Planned features (not implemented)
 
 - Intent publication endpoints
 - Validation API
@@ -10,10 +10,6 @@ REST API for EPICON Guard.
 - Compliance reports
 - Corporate Integrity Index (CII) scoring
 
-## Coming Soon
-
-This package is under active development as part of the EPICON Guard MVP.
-
 ## License
 
-CC0-1.0 - Part of Mobius Systems
+CC0-1.0 — Part of Mobius Substrate

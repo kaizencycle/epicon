@@ -1,8 +1,8 @@
 # @epicon-guard/dashboard
 
-Web dashboard for EPICON Guard.
+**Not shipped.** This directory is roadmap scaffolding only — there is no `package.json` and it is not part of the npm/turbo workspace. See [README-ACTION.md](../../README-ACTION.md#roadmap) for planned surfaces.
 
-## Features
+## Planned features (not implemented)
 
 - Intent management UI
 - Expiration tracking
@@ -10,10 +10,6 @@ Web dashboard for EPICON Guard.
 - Compliance reports
 - CII score display
 
-## Coming Soon
-
-This package is under active development as part of the EPICON Guard MVP.
-
 ## License
 
-CC0-1.0 - Part of Mobius Systems
+CC0-1.0 — Part of Mobius Substrate

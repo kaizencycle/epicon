@@ -2,6 +2,8 @@
 
 Probot GitHub App that enforces **I2 (intent immutable once published)** via the Checks API.
 
+> **Ownership:** Application-layer GitHub App (v2 roadmap). Relationship to `packages/github-app` (zero-dep transport) is **undecided** — see [docs/decisions/github-app-vs-guard-app.md](../../docs/decisions/github-app-vs-guard-app.md).
+
 ## Deploy
 
 Phase 1 converges on the existing **epicon-api** Render service (`packages/github-app` host).

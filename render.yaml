@@ -6,7 +6,7 @@
 #
 # Hosts POST /api/github/webhook (see packages/github-app). packages/github-app
 # has zero runtime npm dependencies; apps/guard-app (Probot, v2 roadmap) is a
-# separate workspace — see docs/decisions/github-app-vs-guard-app.md.
+# separate workspace with its own dependency tree.
 services:
   - type: web
     name: epicon-github-webhook

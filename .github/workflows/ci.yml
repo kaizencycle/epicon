@@ -6,6 +6,7 @@ on:
   pull_request:
     branches: [main]
 
+# Node 20 across jobs — matches the test job's prior pin; engines allow >=18.
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -15,7 +16,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '20'
           cache: 'npm'
       
       - name: Install dependencies
@@ -32,7 +33,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '20'
           cache: 'npm'
       
       - name: Install dependencies
@@ -58,12 +59,9 @@ jobs:
       - name: Run tests
         run: |
           npm test
+          # Root test/ is outside turbo workspaces (see docs/cycles/C-393/verification.md).
           node test/classify.test.mjs
           node test/policy-ref.test.mjs
-      
-      - name: Upload coverage
-        uses: codecov/codecov-action@v3
-        if: false
 
   build:
     runs-on: ubuntu-latest
@@ -74,7 +72,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '20'
           cache: 'npm'
       
       - name: Install dependencies
@@ -82,84 +80,3 @@ jobs:
       
       - name: Build
         run: npm run build
-
-  # Dogfooding: Check for EPICON intent in PR description
-  epicon-check:
-    runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request'
-    steps:
-      - name: Check for EPICON Intent
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const pr = context.payload.pull_request;
-            const body = pr.body || '';
-            
-            // Check if PR contains EPICON intent block
-            const hasIntent = body.includes('EPICON INTENT PUBLICATION');
-            
-            if (!hasIntent) {
-              core.setFailed('❌ PR is missing EPICON intent publication. We dogfood our own product!');
-              
-              // Post comment with template
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: pr.number,
-                body: `## 🛡️ EPICON Intent Required
-
-This PR is missing an EPICON intent publication. We dogfood our own product!
-
-Please add this to your PR description:
-
-\`\`\`yaml
-EPICON INTENT PUBLICATION
-
-ledger_id: epicon:contributor:${pr.head.ref}
-scope: core | docs | tests | infra
-mode: normal
-issued_at: ${new Date().toISOString()}
-expires_at: ${new Date(Date.now() + 30*24*60*60*1000).toISOString()}
-
-justification: |
-  [Explain WHY this change is needed]
-  
-  CONTEXT: [What problem does this solve?]
-  DECISION: [What approach did you choose?]
-  IMPACT: [Who/what does this affect?]
-  
-counterfactuals:
-  - If this breaks CI, revert
-  - If tests fail, investigate before merge
-\`\`\`
-
-Learn more: https://github.com/kaizencycle/Mobius-Substrate/tree/main/docs/epicon`
-              });
-              
-              return;
-            }
-            
-            // Validate intent structure (basic check)
-            const hasLedgerId = body.includes('ledger_id:');
-            const hasScope = body.includes('scope:');
-            const hasJustification = body.includes('justification:');
-            const hasCounterfactuals = body.includes('counterfactuals:');
-            
-            if (!hasLedgerId || !hasScope || !hasJustification || !hasCounterfactuals) {
-              core.setFailed('❌ EPICON intent is incomplete. Missing required fields.');
-              return;
-            }
-            
-            // Success!
-            core.info('✅ EPICON intent publication found and validated');
-            
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: pr.number,
-              body: `## ✅ EPICON Intent Valid
-
-Great job dogfooding! Your intent publication looks good.
-
-**Dogfooding Level: 💯**`
-            });

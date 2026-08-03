@@ -5,7 +5,7 @@
 name: EPICON Guard
 description: >-
   Enforces EPICON-02 intent immutability (I2) and publishes Intent Publication Gate checks.
-url: https://epicon.dev
+url: https://epicon.mobius-substrate.com
 
 public: false
 

@@ -35,47 +35,25 @@ export {
   parseCheckState,
 } from './immutability.mjs';
 
-export const DEFAULT_POLICY = {
-  policy_id: 'epicon-guard-default-v0',
-  'EP-1': [
-    'docs/**',
-    '*.md',
-    '**/*.md',
-    '.github/ISSUE_TEMPLATE/**',
-    'LICENSE',
-    '.gitignore',
-  ],
-  'EP-2': [
-    'apps/**',
-    'packages/**',
-    'src/**',
-    'lib/**',
-    'labs/**',
-    'experiments/**',
-    'infra/**',
-    'test/**',
-    'tests/**',
-    '**/*.test.*',
-    'package.json',
-    'package-lock.json',
-    'tsconfig.json',
-    'render.yaml',
-    'vercel.json',
-  ],
-  'EP-3': [
-    'schemas/**',
-    'docs/epicon/**',
-    'docs/specs/**',
-    '.github/workflows/**',
-    'CODEOWNERS',
-    '.github/CODEOWNERS',
-    'SECURITY.md',
-    'ledger/**',
-    'canon/**',
-    'journals/**',
-    'sentinels/**',
-  ],
-};
+export { DEFAULT_POLICY } from './default-policy.mjs';
+import { DEFAULT_POLICY } from './default-policy.mjs';
+
+export {
+  hashPolicyObject,
+  loadTierPolicy,
+  parsePolicyJson,
+  resolvePolicyRef,
+  validatePolicyStructure,
+} from './policy.mjs';
+
+export {
+  finalizeEvidence,
+  listPullRequestChangedPaths,
+  listPullRequestChangedPathsBounded,
+  pathsFromFileBatch,
+} from './pr-files.mjs';
+
+export { escapeWorkflowMessage, workflowAnnotation } from './workflow-log.mjs';
 
 const TIER_ORDER = { 'EP-1': 1, 'EP-2': 2, 'EP-3': 3 };
 
@@ -114,12 +92,14 @@ export function inEnvelope(scope, path) {
  * @param {object} opts
  * @param {string} opts.prBody
  * @param {string[]|null} opts.changedFiles - null = unclassifiable → EP-3
+ * @param {boolean} [opts.changedFilesComplete] - false → non-passing incomplete evidence
  * @param {object} [opts.policy]
  * @param {number} [opts.now] - epoch ms for expiry check
  */
 export function validatePullRequest({
   prBody,
   changedFiles = null,
+  changedFilesComplete = true,
   policy = DEFAULT_POLICY,
   now = Date.now(),
 }) {
@@ -130,6 +110,13 @@ export function validatePullRequest({
   const fail = (msg) => errors.push(msg);
   const warn = (msg) => warnings.push(msg);
   const note = (msg) => notices.push(msg);
+
+  if (changedFiles !== null && changedFilesComplete === false) {
+    fail(
+      'FILE EVIDENCE — Incomplete changed-file enumeration; tier classification cannot be trusted. ' +
+        'Retry when GitHub API pagination completes or compare against pull_request.changed_files.'
+    );
+  }
 
   const blocks = extractIntentBlocks(prBody || '');
   if (blocks.length === 0) {
@@ -195,6 +182,11 @@ export function validatePullRequest({
     if (!Number.isNaN(issued) && !Number.isNaN(expires)) {
       if (expires <= issued) {
         fail('I5 VIOLATION — expires_at must be after issued_at. Authority must be time-bounded.');
+      }
+      if (issued > now + 120_000) {
+        fail(
+          'I3 VIOLATION — issued_at is in the future. Intent publication must not predate authority claims.'
+        );
       }
       if (now > expires) {
         fail(
@@ -273,9 +265,12 @@ export function validatePullRequest({
   }
 
   const hasErrors = errors.length > 0;
+  const incompleteFileEvidence = changedFiles !== null && changedFilesComplete === false;
   let status;
   if (!hasErrors) {
     status = 'PASS';
+  } else if (incompleteFileEvidence) {
+    status = 'FAIL_CLOSED';
   } else if (prTier === 'EP-1') {
     status = 'PASS_WITH_BACKFILL';
     note(

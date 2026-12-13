@@ -46,6 +46,21 @@ outputs:
   divergence_count:
     description: "Number of changed files outside the declared scope envelope (I4)."
     value: ${{ steps.guard.outputs.divergence_count }}
+  policy_source:
+    description: "builtin | git | workspace — where the effective tier policy was loaded from."
+    value: ${{ steps.guard.outputs.policy_source }}
+  policy_ref:
+    description: "Git ref or workspace/builtin label for the effective tier policy."
+    value: ${{ steps.guard.outputs.policy_ref }}
+  policy_path:
+    description: "Repository path to the tier policy file."
+    value: ${{ steps.guard.outputs.policy_path }}
+  policy_hash:
+    description: "SHA-256 of the normalized effective tier policy JSON."
+    value: ${{ steps.guard.outputs.policy_hash }}
+  policy_id:
+    description: "policy_id field from the effective tier policy."
+    value: ${{ steps.guard.outputs.policy_id }}
 
 runs:
   using: "composite"

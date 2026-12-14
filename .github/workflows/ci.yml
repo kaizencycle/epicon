@@ -62,6 +62,7 @@ jobs:
           # Root test/ is outside turbo workspaces (see docs/cycles/C-393/verification.md).
           node test/classify.test.mjs
           node test/policy-ref.test.mjs
+          node scripts/check-guard-coverage.mjs
 
   build:
     runs-on: ubuntu-latest

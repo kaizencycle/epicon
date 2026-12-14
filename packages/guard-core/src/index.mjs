@@ -57,6 +57,38 @@ export { escapeWorkflowMessage, workflowAnnotation } from './workflow-log.mjs';
 
 const TIER_ORDER = { 'EP-1': 1, 'EP-2': 2, 'EP-3': 3 };
 
+/** @param {string} message */
+function isInfrastructureEnforcementError(message) {
+  return message.includes('POLICY TRUST') || message.startsWith('FILE EVIDENCE');
+}
+
+/**
+ * Map validation errors + tier to enforcement status (EPICON tiering failure matrix).
+ * @param {object} opts
+ * @param {string[]} opts.errors
+ * @param {'EP-1'|'EP-2'|'EP-3'} opts.prTier
+ * @param {(msg: string) => void} [opts.note]
+ */
+export function resolveEnforcementStatus({ errors, prTier, note }) {
+  if (errors.length === 0) {
+    return 'PASS';
+  }
+  if (errors.some(isInfrastructureEnforcementError)) {
+    return 'FAIL_CLOSED';
+  }
+  if (prTier === 'EP-1') {
+    note?.(
+      'EP-1 fail-open: intent is missing/invalid but all changes classify EP-1. ' +
+        'Backfill the intent block before merge — this pass is marked, not silent (spec §8).'
+    );
+    return 'PASS_WITH_BACKFILL';
+  }
+  if (prTier === 'EP-2') {
+    return 'QUARANTINE';
+  }
+  return 'FAIL_CLOSED';
+}
+
 export function globMatch(pattern, path) {
   if (pattern.endsWith('/**')) return path.startsWith(pattern.slice(0, -2));
   const rx = new RegExp(
@@ -264,24 +296,7 @@ export function validatePullRequest({
     note('No changed files reported for this PR.');
   }
 
-  const hasErrors = errors.length > 0;
-  const incompleteFileEvidence = changedFiles !== null && changedFilesComplete === false;
-  let status;
-  if (!hasErrors) {
-    status = 'PASS';
-  } else if (incompleteFileEvidence) {
-    status = 'FAIL_CLOSED';
-  } else if (prTier === 'EP-1') {
-    status = 'PASS_WITH_BACKFILL';
-    note(
-      'EP-1 fail-open: intent is missing/invalid but all changes classify EP-1. ' +
-        'Backfill the intent block before merge — this pass is marked, not silent (spec §8).'
-    );
-  } else if (prTier === 'EP-2') {
-    status = 'QUARANTINE';
-  } else {
-    status = 'FAIL_CLOSED';
-  }
+  const status = resolveEnforcementStatus({ errors, prTier, note });
 
   return {
     status,

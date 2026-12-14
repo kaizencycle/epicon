@@ -56,6 +56,39 @@ describe('loadTierPolicy', () => {
     assert.match(result.provenance.hash, /^[a-f0-9]{64}$/);
   });
 
+  it('rejects JSON null policy at trusted ref', async () => {
+    const result = await loadTierPolicy({
+      policyRefInput: 'base',
+      policyPath,
+      pullRequest: { base: { sha: 'deadbeef' } },
+      token: 'token',
+      fetchGitContent: async () => ({ status: 200, content: 'null' }),
+    });
+    assert.ok(result.errors.length > 0);
+  });
+
+  it('loads workspace policy when policy-ref is workspace', async () => {
+    const result = await loadTierPolicy({
+      policyRefInput: 'workspace',
+      policyPath,
+      pullRequest: { base: { sha: 'abc' } },
+      readWorkspaceFile: () => JSON.stringify(goodPolicy),
+    });
+    assert.equal(result.provenance.source, 'workspace');
+    assert.equal(result.errors.length, 0);
+  });
+
+  it('fails on rate limit when loading git policy', async () => {
+    const result = await loadTierPolicy({
+      policyRefInput: 'base',
+      policyPath,
+      pullRequest: { base: { sha: 'deadbeef' } },
+      token: 'token',
+      fetchGitContent: async () => ({ status: 429 }),
+    });
+    assert.ok(result.errors.some((e) => e.includes('429')));
+  });
+
   it('does not fall back to workspace when base sha missing', async () => {
     const result = await loadTierPolicy({
       policyRefInput: '',

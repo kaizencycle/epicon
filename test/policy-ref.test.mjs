@@ -28,7 +28,7 @@ const jsonCases = [
 ];
 for (const [label, raw, expectTruthy] of jsonCases) {
   const got = parsePolicyJson(raw);
-  const ok = expectTruthy ? !got.error && validatePolicyStructure(got).length === 0 : Boolean(got.error);
+  const ok = expectTruthy ? !('error' in got) && validatePolicyStructure(got).length === 0 : 'error' in got;
   if (ok) pass++;
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${label.padEnd(42)} -> ${expectTruthy ? 'valid' : 'invalid'}`);
 }

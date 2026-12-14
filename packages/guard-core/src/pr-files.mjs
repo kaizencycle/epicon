@@ -55,7 +55,16 @@ export async function listPullRequestChangedPaths({
     });
 
     if (!res.ok) {
-      return null;
+      if (filesRetrieved === 0) {
+        return {
+          paths: [],
+          complete: false,
+          expectedCount: expectedChangedFiles ?? null,
+          filesRetrieved: 0,
+          apiFailed: true,
+        };
+      }
+      return finalizeEvidence(allPaths, expectedChangedFiles, false, filesRetrieved);
     }
 
     const batch = await res.json();
@@ -129,7 +138,16 @@ export async function listPullRequestChangedPathsBounded({
     });
 
     if (!res.ok) {
-      return null;
+      if (filesRetrieved === 0) {
+        return {
+          paths: [],
+          complete: false,
+          expectedCount: expectedChangedFiles ?? null,
+          filesRetrieved: 0,
+          apiFailed: true,
+        };
+      }
+      return finalizeEvidence(allPaths, expectedChangedFiles, false, filesRetrieved);
     }
 
     const batch = await res.json();

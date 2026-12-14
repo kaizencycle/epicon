@@ -39,7 +39,11 @@ export function resolvePolicyRef(policyRefInput, pullRequest) {
 
 export function parsePolicyJson(raw, { sourceLabel = 'policy' } = {}) {
   try {
-    return JSON.parse(raw);
+    const value = JSON.parse(raw);
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+      return { error: `Policy JSON must be an object (${sourceLabel}).` };
+    }
+    return value;
   } catch {
     return { error: `Unparseable policy JSON (${sourceLabel}).` };
   }
@@ -137,7 +141,7 @@ export async function loadTierPolicy({
       };
     }
     const parsed = parsePolicyJson(raw, { sourceLabel: `workspace:${policyPath}` });
-    if (parsed.error) {
+    if ('error' in parsed) {
       errors.push(parsed.error);
       return { policy: DEFAULT_POLICY, provenance: builtinProvenance(policyPath), errors, warnings };
     }
@@ -200,7 +204,7 @@ export async function loadTierPolicy({
   }
 
   const parsed = parsePolicyJson(res.content, { sourceLabel: `${gitRef}:${policyPath}` });
-  if (parsed.error) {
+  if ('error' in parsed) {
     errors.push(parsed.error);
     return { policy: DEFAULT_POLICY, provenance: builtinProvenance(policyPath), errors, warnings };
   }

@@ -10,6 +10,7 @@ import {
   formatSummary,
   loadTierPolicy,
   listPullRequestChangedPaths,
+  resolveEnforcementStatus,
   shouldFailCheck,
   validatePullRequest,
   workflowAnnotation,
@@ -111,15 +112,21 @@ const fileEvidence = await listPullRequestChangedPaths({
 
 let changedFiles = null;
 let changedFilesComplete = true;
+const filePreflightErrors = [];
 if (fileEvidence === null) {
-  annotate('warning', 'No token or GitHub API failure — skipping changed-file analysis (tier + divergence).');
+  annotate('warning', 'No token available — skipping changed-file analysis (tier + divergence).');
 } else {
   changedFiles = fileEvidence.paths;
   changedFilesComplete = fileEvidence.complete;
-  if (!fileEvidence.complete) {
-    annotate(
-      'error',
-      'Incomplete changed-file list from GitHub API — enforcement blocked until file evidence is complete.'
+  if (fileEvidence.apiFailed) {
+    filePreflightErrors.push(
+      'FILE EVIDENCE — GitHub API failed while listing pull request files; tier classification is unavailable.'
+    );
+    changedFiles = null;
+    changedFilesComplete = false;
+  } else if (!fileEvidence.complete) {
+    filePreflightErrors.push(
+      'FILE EVIDENCE — Incomplete changed-file list from GitHub API; enforcement blocked until file evidence is complete.'
     );
   }
 }
@@ -142,7 +149,14 @@ const result = validatePullRequest({
   policy: policyLoad.policy,
 });
 
-for (const e of policyLoad.errors) result.errors.unshift(e);
+for (const e of [...filePreflightErrors, ...policyLoad.errors]) {
+  result.errors.unshift(e);
+}
+result.status = resolveEnforcementStatus({
+  errors: result.errors,
+  prTier: result.prTier,
+  note: (msg) => result.notices.push(msg),
+});
 for (const e of result.errors) annotate('error', e);
 for (const w of result.warnings) annotate('warning', w);
 for (const n of result.notices) annotate('notice', n);

@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 
 import {
   finalizeEvidence,
+  listPullRequestChangedPaths,
   listPullRequestChangedPathsBounded,
   pathsFromFileBatch,
 } from '../src/pr-files.mjs';
@@ -59,6 +60,40 @@ describe('file evidence completeness', () => {
     assert.equal(ev.complete, true);
     const ev2 = finalizeEvidence(set, 5, true, 3);
     assert.equal(ev2.complete, false);
+  });
+});
+
+describe('listPullRequestChangedPaths pagination', () => {
+  it('paginates until a short final page', async () => {
+    let page = 0;
+    const evidence = await listPullRequestChangedPaths({
+      prNumber: 2,
+      repoFull: 'o/r',
+      token: 't',
+      fetchImpl: async () => {
+        page += 1;
+        const batch =
+          page === 1
+            ? Array.from({ length: 100 }, (_, i) => ({ filename: `a/${i}.md` }))
+            : [{ filename: 'b/last.md' }];
+        return { ok: true, async json() { return batch; } };
+      },
+    });
+    assert.equal(evidence.complete, true);
+    assert.equal(evidence.filesRetrieved, 101);
+  });
+});
+
+describe('listPullRequestChangedPaths API failure', () => {
+  it('returns apiFailed evidence instead of null when token present', async () => {
+    const evidence = await listPullRequestChangedPaths({
+      prNumber: 1,
+      repoFull: 'o/r',
+      token: 't',
+      fetchImpl: async () => ({ ok: false, status: 500, async json() { return []; } }),
+    });
+    assert.equal(evidence.apiFailed, true);
+    assert.equal(evidence.complete, false);
   });
 });
 

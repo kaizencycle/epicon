@@ -177,7 +177,7 @@ Relevant code path: `loadPolicy()` / `fetchPolicyFromGitHub()` / `loadPolicyFrom
 |-------|----------|
 | Pagination ceiling | `while (page <= 10)` × `per_page=100` → **max 1000 files** |
 | Truncation detection | **None** — if page 10 is full, loop ends without error |
-| API failure | Returns `null` → tier **EP-3** deny-by-default (safe) but status may still be PASS_WITH_BACKFILL for EP-1-only bodies without intent |
+| API failure (no token) | `changedFiles: null` → tier **EP-3**; missing intent → `FAIL_CLOSED`, valid intent → `PASS` (no `PASS_WITH_BACKFILL` from unclassifiable files alone) |
 | Renames | Only `f.filename` collected — **`previous_filename` ignored** |
 | PR metadata cross-check | **Not implemented** |
 
@@ -252,7 +252,7 @@ The Action alone **cannot** prevent:
 | Phase | Already satisfied (evidence) | Not satisfied |
 |-------|------------------------------|---------------|
 | **0 Baseline** | This document | — |
-| **1 Security** | `policy-ref: base`, deny-by-default on null files | EP-G001–G004 gaps above |
+| **1 Security** | `policy-ref: base`, deny-by-default on null files | EP-G001–G004 in [PR #31](https://github.com/kaizencycle/epicon/pull/31) (open) |
 | **2 Testing** | Classify + policy-ref smoke tests; guard-core unit tests | Import production in tests; matrix; API fixtures; e2e Action |
 | **3 Demo** | Examples under `examples/` | No public demo repo with check-run links |
 | **4 DX** | README quick start, writing-intents guide | Full doc + template pack; local linter |

@@ -4,6 +4,7 @@
  * Run from repo root: node scripts/check-guard-coverage.mjs
  */
 import { spawnSync } from 'node:child_process';
+import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -17,9 +18,20 @@ const THRESHOLDS = {
   'intent.mjs': { branch: 85 },
 };
 
+const testDir = join(pkgDir, 'test');
+const testFiles = readdirSync(testDir)
+  .filter((name) => name.endsWith('.test.mjs'))
+  .sort()
+  .map((name) => join('test', name));
+
+if (testFiles.length === 0) {
+  console.error(`Guard coverage gate failed: no *.test.mjs files in ${testDir}`);
+  process.exit(1);
+}
+
 const run = spawnSync(
   process.execPath,
-  ['--test', '--experimental-test-coverage', 'test/*.test.mjs'],
+  ['--test', '--experimental-test-coverage', ...testFiles],
   { cwd: pkgDir, encoding: 'utf8' }
 );
 

@@ -63,6 +63,9 @@ jobs:
           node test/classify.test.mjs
           node test/policy-ref.test.mjs
           node scripts/check-guard-coverage.mjs
+          npm run build:guard-space
+          npm run test:guard-space
+          npm run test:guard-space:parity
 
   build:
     runs-on: ubuntu-latest

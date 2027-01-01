@@ -35,12 +35,17 @@
     "lint": "turbo lint",
     "type-check": "turbo type-check",
     "clean": "turbo clean",
-    "format": "prettier --write \"**/*.{ts,tsx,md,json}\""
+    "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
+    "build:guard-space": "node scripts/build-guard-space.mjs",
+    "test:guard-space": "node --test apps/guard-space/test/*.test.mjs",
+    "test:guard-space:parity": "node checks/parity.mjs",
+    "package:guard-space": "node scripts/package-guard-space-release.mjs"
   },
   "devDependencies": {
-    "turbo": "^1.11.0",
-    "prettier": "^3.1.0",
     "@types/node": "^20.10.0",
+    "esbuild": "^0.25.0",
+    "prettier": "^3.1.0",
+    "turbo": "^1.11.0",
     "typescript": "^5.3.0"
   },
   "workspaces": [

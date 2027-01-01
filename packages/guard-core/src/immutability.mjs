@@ -3,7 +3,7 @@
  * EPICON-02 §7: legal re-publication requires epicon_id version bump.
  */
 
-import { createHash } from 'node:crypto';
+import { sha256HexUtf8 } from './digest.mjs';
 
 import { extractIntentBlocks } from './intent.mjs';
 
@@ -12,7 +12,7 @@ export const I2_VIOLATION_MESSAGE =
 
 export function justificationHash(intentRaw) {
   if (!intentRaw) return '';
-  return createHash('sha256').update(intentRaw.trim()).digest('hex');
+  return sha256HexUtf8(intentRaw.trim());
 }
 
 export function hashFromPrBody(body) {

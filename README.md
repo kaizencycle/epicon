@@ -100,7 +100,7 @@ Add the block, and it passes. That's the whole cost of compliance on consequenti
 
 To make the gate binding on EP-2/EP-3, mark **Intent Publication Gate** as a required status check in branch protection — but know that EP-1 changes can still pass without intent unless you tighten policy or require backfill in a follow-up workflow step.
 
-▶ **Live demo** — public fail → fix → pass repository is on the [roadmap](#roadmap) (not yet published).
+▶ **Browser preview** — Hugging Face Space build instructions: [docs/guard-space.md](docs/guard-space.md) (release candidate on `feat/hf-guard-preview`; not published until authorized).
 
 ---
 

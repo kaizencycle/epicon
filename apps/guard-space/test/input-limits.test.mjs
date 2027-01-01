@@ -22,6 +22,12 @@ describe('input limits', () => {
     assert.deepEqual(r.paths, ['src/a.py', 'src/b.py']);
   });
 
+  it('accepts trailing newline after paths', () => {
+    const r = parseChangedPaths('src/evaluate.py\n');
+    assert.equal(r.ok, true);
+    assert.deepEqual(r.paths, ['src/evaluate.py']);
+  });
+
   it('enforces PR body byte limit', () => {
     const big = 'x'.repeat(MAX_PR_BODY_BYTES + 1);
     assert.equal(validatePrBodySize(big).ok, false);

@@ -4,8 +4,7 @@ export const MAX_PR_BODY_BYTES = 65536;
 export const MAX_PATH_LINES = 1000;
 export const MAX_PATH_CHARS = 512;
 
-const PATH_LINE =
-  /^[^\0\n\r\u2028\u2029]+$/;
+const PATH_LINE = /^[^\0\n\r\u2028\u2029]+$/;
 
 /**
  * @param {string} rawPaths
@@ -16,7 +15,10 @@ export function parseChangedPaths(rawPaths) {
   if (!trimmed) {
     return { ok: false, message: 'Enter at least one repository-relative path (one per line).' };
   }
-  const lines = rawPaths.split('\n');
+  let lines = rawPaths.split('\n');
+  while (lines.length > 0 && lines[lines.length - 1] === '') {
+    lines.pop();
+  }
   if (lines.length > MAX_PATH_LINES) {
     return {
       ok: false,
@@ -62,4 +64,13 @@ export function validatePrBodySize(body) {
     };
   }
   return { ok: true };
+}
+
+/**
+ * Stable fingerprint so UI verdicts cannot be exported for different inputs.
+ * @param {string} prBody
+ * @param {string} pathsRaw
+ */
+export function inputFingerprint(prBody, pathsRaw) {
+  return `${new TextEncoder().encode(prBody).length}:${prBody}:${pathsRaw}`;
 }

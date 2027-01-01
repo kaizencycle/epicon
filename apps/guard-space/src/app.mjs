@@ -6,7 +6,12 @@ import {
 
 import { buildExamples } from './fixtures.mjs';
 import { buildIntentMarkdown, mergeIntentIntoBody, wrapIntentBlock } from './intent-builder.mjs';
-import { MAX_PR_BODY_BYTES, parseChangedPaths, validatePrBodySize } from './limits.mjs';
+import {
+  inputFingerprint,
+  MAX_PR_BODY_BYTES,
+  parseChangedPaths,
+  validatePrBodySize,
+} from './limits.mjs';
 import { buildExportJson } from './report.mjs';
 
 const state = {
@@ -15,6 +20,7 @@ const state = {
   activeTab: 'your',
   verdict: null,
   verdictStale: true,
+  verdictFingerprint: '',
   buildMeta: null,
 };
 
@@ -36,10 +42,15 @@ const el = {
   liveStatus: document.getElementById('live-status'),
   buildMeta: document.getElementById('build-meta'),
   intentPreview: document.getElementById('intent-preview'),
+  builderError: document.getElementById('builder-error'),
 };
 
 function utf8Bytes(s) {
   return new TextEncoder().encode(s).length;
+}
+
+function currentFingerprint() {
+  return inputFingerprint(el.prBody.value, el.paths.value);
 }
 
 function updateBodyHint() {
@@ -50,7 +61,10 @@ function updateBodyHint() {
 function invalidateVerdict() {
   state.verdictStale = true;
   state.verdict = null;
+  state.verdictFingerprint = '';
   el.verdictSection.hidden = true;
+  el.verdictPill.innerHTML = '';
+  el.verdictBody.innerHTML = '';
   el.btnDownload.disabled = true;
 }
 
@@ -73,11 +87,14 @@ function loadPersonalDraft() {
 function confirmReplace() {
   const hasText = el.prBody.value.trim() || el.paths.value.trim();
   if (!hasText) return true;
-  return window.confirm('Replace your current PR draft with this example? Your draft is preserved when you return to Your PR.');
+  return window.confirm(
+    'Replace your current PR draft with this example? Your draft is preserved when you return to Your PR.'
+  );
 }
 
 function selectTab(id) {
   savePersonalDraft();
+  invalidateVerdict();
   state.activeTab = id;
   for (const btn of el.exampleTabs.querySelectorAll('button')) {
     btn.setAttribute('aria-selected', btn.dataset.tabId === id ? 'true' : 'false');
@@ -143,6 +160,38 @@ function showInputError(msg) {
   el.inputError.textContent = msg || '';
 }
 
+function showBuilderError(msg) {
+  if (el.builderError) {
+    el.builderError.hidden = !msg;
+    el.builderError.textContent = msg || '';
+  }
+}
+
+function computeVerdictOrNull() {
+  const bodyCheck = validatePrBodySize(el.prBody.value);
+  if (!bodyCheck.ok) return null;
+  const pathCheck = parseChangedPaths(el.paths.value);
+  if (!pathCheck.ok) return null;
+  const now = Date.now();
+  const result = validatePreviewRequest({
+    prBody: el.prBody.value,
+    changedFiles: pathCheck.paths,
+    policy: DEFAULT_POLICY,
+    now,
+  });
+  return { result, now, paths: pathCheck.paths, fingerprint: currentFingerprint() };
+}
+
+function applyVerdict(computed) {
+  if (!computed) return false;
+  state.verdict = computed;
+  state.verdictFingerprint = computed.fingerprint;
+  state.verdictStale = false;
+  renderVerdict(computed.result);
+  el.btnDownload.disabled = false;
+  return true;
+}
+
 function runCheck() {
   savePersonalDraft();
   showInputError('');
@@ -161,19 +210,27 @@ function runCheck() {
     return;
   }
 
-  const now = Date.now();
-  const result = validatePreviewRequest({
-    prBody: el.prBody.value,
-    changedFiles: pathCheck.paths,
-    policy: DEFAULT_POLICY,
-    now,
-  });
+  const computed = computeVerdictOrNull();
+  if (!computed) return;
+  applyVerdict(computed);
+  announce(`Verdict ${computed.result.status}, tier ${computed.result.prTier}`);
+}
 
-  state.verdict = { result, now, paths: pathCheck.paths };
-  state.verdictStale = false;
-  renderVerdict(result);
-  el.btnDownload.disabled = false;
-  announce(`Verdict ${result.status}, tier ${result.prTier}`);
+/** Re-run engine at current clock for visible verdict + export integrity. */
+function refreshVerdictAtCurrentClock() {
+  if (state.verdictStale) return false;
+  if (state.verdictFingerprint !== currentFingerprint()) {
+    invalidateVerdict();
+    announce('Inputs changed — rerun check');
+    return false;
+  }
+  const computed = computeVerdictOrNull();
+  if (!computed) {
+    invalidateVerdict();
+    return false;
+  }
+  applyVerdict(computed);
+  return true;
 }
 
 function statusPill(status) {
@@ -183,7 +240,7 @@ function statusPill(status) {
     QUARANTINE: 'QUARANTINE',
     FAIL_CLOSED: 'FAIL CLOSED',
   };
-  return `<span class="status-pill status-${status}">${labels[status] || status}</span>`;
+  return `<span class="status-pill status-${status}" data-verdict-status="${status}">${labels[status] || status}</span>`;
 }
 
 function renderVerdict(result) {
@@ -191,8 +248,12 @@ function renderVerdict(result) {
   el.verdictPill.innerHTML = statusPill(result.status);
 
   const fileRows =
-    result.fileTiers?.map((f) => `<li><code>${escapeHtml(f.path)}</code> → ${f.tier} <span class="hint">(${escapeHtml(f.rule)})</span></li>`).join('') ||
-    '';
+    result.fileTiers
+      ?.map(
+        (f) =>
+          `<li><code>${escapeHtml(f.path)}</code> → ${f.tier} <span class="hint">(${escapeHtml(f.rule)})</span></li>`
+      )
+      .join('') || '';
 
   const nextSteps = [];
   if (result.status === 'PASS_WITH_BACKFILL') {
@@ -205,10 +266,14 @@ function renderVerdict(result) {
     nextSteps.push('Repair violations or split the PR; do not merge without repository gate clearance.');
   }
   if (result.divergent.length) {
-    nextSteps.push('Scope divergence (I4): widen scope via intent re-publication or remove out-of-envelope paths.');
+    nextSteps.push(
+      'Scope divergence (I4): widen scope via intent re-publication or remove out-of-envelope paths.'
+    );
   }
   if (result.intentBlockCount > 1) {
-    nextSteps.push('Multiple intent blocks detected — only the first is validated; consolidate or bump version.');
+    nextSteps.push(
+      'Multiple intent blocks detected — only the first is validated; consolidate or bump version.'
+    );
   }
 
   el.verdictBody.innerHTML = `
@@ -273,17 +338,22 @@ function downloadReport() {
     announce('Run a fresh check before export');
     return;
   }
-  const { result, now, paths } = state.verdict;
+  if (!refreshVerdictAtCurrentClock() || !state.verdict) {
+    announce('Export blocked — refresh the check first');
+    return;
+  }
+
+  const { result, paths } = state.verdict;
+  const now = Date.now();
   const expires = result.expires_at ? Date.parse(result.expires_at) : NaN;
   if (!Number.isNaN(expires) && now > expires) {
-    announce('Intent expired — rerun check before export');
-    runCheck();
-    if (state.verdictStale) return;
+    announce('Intent expired at current clock — export reflects FAIL_CLOSED');
   }
+
   const json = buildExportJson({
-    result: state.verdict.result,
+    result,
     meta: {
-      generatedAt: Date.now(),
+      generatedAt: now,
       policyId: DEFAULT_POLICY.policy_id,
       sourceRevision: state.buildMeta?.revision || 'unknown',
       prBodyBytes: utf8Bytes(el.prBody.value),
@@ -312,15 +382,27 @@ async function loadBuildMeta() {
   }
 }
 
+function runBuilder() {
+  showBuilderError('');
+  const built = buildIntentMarkdown(readFormFields());
+  if (!built.ok) {
+    showBuilderError(built.message);
+    return null;
+  }
+  return built.inner;
+}
+
 document.getElementById('btn-preview-intent').addEventListener('click', () => {
-  const inner = buildIntentMarkdown(readFormFields());
+  const inner = runBuilder();
+  if (!inner) return;
   el.intentPreview.hidden = false;
   el.intentPreview.textContent = wrapIntentBlock(inner);
 });
 
 document.getElementById('btn-insert-intent').addEventListener('click', () => {
+  const inner = runBuilder();
+  if (!inner) return;
   if (!window.confirm('Replace the first ```intent block (or append) with the builder output?')) return;
-  const inner = buildIntentMarkdown(readFormFields());
   el.prBody.value = mergeIntentIntoBody(el.prBody.value, inner, 'first');
   updateBodyHint();
   invalidateVerdict();
@@ -350,11 +432,7 @@ for (const input of [el.prBody, el.paths]) {
 
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && state.verdict && !state.verdictStale) {
-    const exp = state.verdict.result.expires_at ? Date.parse(state.verdict.result.expires_at) : NaN;
-    if (!Number.isNaN(exp) && Date.now() > exp) {
-      announce('Authority expired while tab was hidden — rerun check');
-      invalidateVerdict();
-    }
+    refreshVerdictAtCurrentClock();
   }
 });
 

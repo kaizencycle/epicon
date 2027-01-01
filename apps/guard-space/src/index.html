@@ -86,6 +86,7 @@
               <button type="button" class="secondary" id="btn-preview-intent">Preview block</button>
               <button type="button" class="secondary" id="btn-insert-intent">Replace first block</button>
             </div>
+            <p class="input-error" id="builder-error" hidden></p>
             <pre id="intent-preview" class="hint mono" hidden></pre>
           </details>
 
@@ -100,7 +101,7 @@
         <h2 id="builder-heading">Quick notes</h2>
         <ul class="list-compact">
           <li>Examples are labeled illustrative — not real receipts.</li>
-          <li>Warnings stay visible even when status is PASS (e.g. scope divergence).</li>
+          <li>Warnings stay visible even when a structural check passes (e.g. scope divergence).</li>
           <li>Human review is still required for merges; this tool does not certify safety.</li>
         </ul>
         <p class="hint" id="build-meta"></p>

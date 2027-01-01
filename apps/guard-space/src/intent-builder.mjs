@@ -1,39 +1,80 @@
 import { VALID_SCOPES } from '../../../packages/guard-core/src/browser.mjs';
 
-function bulletLines(raw) {
-  return raw
+const STRUCTURED_KEY = /^(epicon_id|ledger_id|scope|mode|issued_at|expires_at|justification|counterfactuals)\s*:/i;
+
+/**
+ * Collapse multiline / fence injection in scalar intent fields.
+ * @param {string} raw
+ */
+export function sanitizeScalarField(raw) {
+  return String(raw ?? '')
+    .replace(/\r\n/g, '\n')
+    .replace(/```/g, "'")
     .split('\n')
-    .map((l) => l.trim())
+    .map((line) => line.trim())
     .filter(Boolean)
-    .map((l) => `  - ${l.replace(/^-+\s*/, '')}`);
+    .join(' ')
+    .trim();
+}
+
+function safeBulletLines(raw) {
+  const lines = String(raw ?? '')
+    .split('\n')
+    .map((l) => sanitizeScalarField(l))
+    .filter(Boolean);
+  return lines
+    .filter((l) => !STRUCTURED_KEY.test(l))
+    .map((l) => `    - ${l.replace(/^-+\s*/, '')}`);
 }
 
 /**
  * @param {object} f
- * @returns {string} inner intent block (no fences)
+ * @returns {{ ok: true, inner: string } | { ok: false, message: string }}
  */
 export function buildIntentMarkdown(f) {
   const scope = VALID_SCOPES.includes(f.scope) ? f.scope : 'core';
-  const anchors = bulletLines(f.anchors || '').map((l) => l.replace(/^  /, '    '));
-  const counter = bulletLines(f.counterfactuals || '');
+  const epicon_id = sanitizeScalarField(f.epicon_id);
+  const ledger_id = sanitizeScalarField(f.ledger_id);
+  const issued_at = sanitizeScalarField(f.issued_at);
+  const expires_at = sanitizeScalarField(f.expires_at);
 
-  return [
-    `epicon_id: ${f.epicon_id || 'EPICON_C-000_CORE_change_v1'}`,
-    `ledger_id: ${f.ledger_id || 'operator:preview'}`,
+  if (!epicon_id) {
+    return { ok: false, message: 'epicon_id is required before generating an intent block.' };
+  }
+  if (!ledger_id) {
+    return { ok: false, message: 'ledger_id is required before generating an intent block.' };
+  }
+  if (!issued_at || !expires_at) {
+    return { ok: false, message: 'issued_at and expires_at are required (ISO 8601).' };
+  }
+
+  const anchors = safeBulletLines(f.anchors);
+  const counter = safeBulletLines(f.counterfactuals).map((l) => l.replace(/^ {4}-/, '  -'));
+
+  const values = sanitizeScalarField(f.values);
+  const reasoning = sanitizeScalarField(f.reasoning);
+  const boundaries = sanitizeScalarField(f.boundaries);
+  const counterfactual = sanitizeScalarField(f.counterfactual);
+
+  const inner = [
+    `epicon_id: ${epicon_id}`,
+    `ledger_id: ${ledger_id}`,
     `scope: ${scope}`,
-    `mode: ${f.mode || 'normal'}`,
-    `issued_at: ${f.issued_at || ''}`,
-    `expires_at: ${f.expires_at || ''}`,
+    `mode: ${f.mode === 'emergency' ? 'emergency' : 'normal'}`,
+    `issued_at: ${issued_at}`,
+    `expires_at: ${expires_at}`,
     'justification:',
-    `  VALUES INVOKED: ${f.values || ''}`,
-    `  REASONING: ${f.reasoning || ''}`,
+    `  VALUES INVOKED: ${values}`,
+    `  REASONING: ${reasoning}`,
     '  ANCHORS:',
-    ...(anchors.length ? anchors : ['    - anchor-a', '    - anchor-b']),
-    `  BOUNDARIES: ${f.boundaries || ''}`,
-    `  COUNTERFACTUAL: ${f.counterfactual || ''}`,
+    ...(anchors.length >= 2 ? anchors : ['    - anchor-a', '    - anchor-b']),
+    `  BOUNDARIES: ${boundaries}`,
+    `  COUNTERFACTUAL: ${counterfactual}`,
     'counterfactuals:',
     ...(counter.length ? counter : ['  - revert']),
   ].join('\n');
+
+  return { ok: true, inner };
 }
 
 export function wrapIntentBlock(inner) {
@@ -55,5 +96,5 @@ export function mergeIntentIntoBody(prBody, inner, target = 'first') {
   if (target === 'append') {
     return `${prBody.trim()}\n\n${fence}`;
   }
-  return prBody.replace(re, fence);
+  return prBody.replace(re, () => fence);
 }

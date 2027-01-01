@@ -36,6 +36,10 @@ Parity compares the Node Action validator with the browser preview entry on shar
 3. Use a private staging Space when available; smoke-test iframe, downloads, four sample outcomes.
 4. Do not commit zip artifacts unless release policy requires it.
 
+## Known core follow-up
+
+Structural validation does not prove ledger legitimacy. See [placeholder-ledger-receipt.md](./guard-core-followups/placeholder-ledger-receipt.md).
+
 ## Limits
 
 - Built-in default policy only (no `policy-ref` overrides).

@@ -4,7 +4,15 @@
  */
 import { createHash } from 'node:crypto';
 import { execSync, spawnSync } from 'node:child_process';
-import { createReadStream, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import {
+  createReadStream,
+  existsSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  unlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { finished } from 'node:stream/promises';
@@ -12,21 +20,24 @@ import { finished } from 'node:stream/promises';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = join(root, 'dist/guard-space');
 
+if (!existsSync(join(distDir, 'index.html'))) {
+  console.error('Run node scripts/build-guard-space.mjs before packaging');
+  process.exit(1);
+}
+
 const sha = execSync('git rev-parse --short=7 HEAD', { cwd: root, encoding: 'utf8' }).trim();
 const zipName = `EPICON-Guard-HF-${sha}.zip`;
 const zipPath = join(root, 'dist', zipName);
+
+if (existsSync(zipPath)) {
+  unlinkSync(zipPath);
+}
 
 const zip = spawnSync('zip', ['-r', zipPath, '.'], { cwd: distDir, encoding: 'utf8' });
 if (zip.status !== 0) {
   console.error(zip.stderr || zip.stdout);
   process.exit(1);
 }
-
-const hash = createHash('sha256');
-const rs = createReadStream(zipPath);
-rs.on('data', (c) => hash.update(c));
-await finished(rs);
-const digest = hash.digest('hex');
 
 const manifest = [];
 function walk(rel = '') {
@@ -38,6 +49,34 @@ function walk(rel = '') {
   }
 }
 walk();
+
+const listZip = spawnSync('unzip', ['-Z1', zipPath], { encoding: 'utf8' });
+if (listZip.status !== 0) {
+  console.error('unzip -Z1 failed', listZip.stderr);
+  process.exit(1);
+}
+const zipEntries = new Set(
+  listZip.stdout
+    .trim()
+    .split('\n')
+    .filter(Boolean)
+    .map((p) => p.replace(/\\/g, '/'))
+);
+const manifestPaths = new Set(manifest.map((f) => f.path));
+const extraInZip = [...zipEntries].filter((p) => !manifestPaths.has(p));
+const missingInZip = [...manifestPaths].filter((p) => !zipEntries.has(p));
+if (extraInZip.length || missingInZip.length) {
+  console.error('Zip contents mismatch with dist/guard-space manifest');
+  if (extraInZip.length) console.error('Extra in zip:', extraInZip);
+  if (missingInZip.length) console.error('Missing from zip:', missingInZip);
+  process.exit(1);
+}
+
+const hash = createHash('sha256');
+const rs = createReadStream(zipPath);
+rs.on('data', (c) => hash.update(c));
+await finished(rs);
+const digest = hash.digest('hex');
 
 const evidence = {
   artifact: zipName,
@@ -60,4 +99,4 @@ writeFileSync(join(root, 'dist', `${zipName}.manifest.json`), JSON.stringify(evi
 
 console.log(`Packaged ${zipPath}`);
 console.log(`SHA256 ${digest}`);
-console.log(`Files in Space root: ${manifest.length}`);
+console.log(`Files in Space root: ${manifest.length} (zip verified)`);

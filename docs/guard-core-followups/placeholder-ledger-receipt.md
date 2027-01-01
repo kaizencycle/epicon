@@ -5,9 +5,10 @@
 
 ## Evidence
 
-PR #33 intentionally used:
+PR #33 initially used placeholder cycle `C-000` (structural pass only). **Corrected** to Terminal-verified **`EPICON_C-543_CORE_hf-guard-preview_v1`** (2027-01-01 snapshot-lite); `ledger_id` remains pending human verification.
 
-- `epicon_id: EPICON_C-000_CORE_hf-guard-preview_v1`
+Illustrative placeholder example that still demonstrates the gap:
+
 - `ledger_id: INCOMPLETE — replace with authorized ledger identity`
 
 The GitHub Action **passed structural checks** while the receipt content was explicitly a placeholder.

@@ -61,6 +61,7 @@ const zipEntries = new Set(
     .split('\n')
     .filter(Boolean)
     .map((p) => p.replace(/\\/g, '/'))
+    .filter((p) => !p.endsWith('/'))
 );
 const manifestPaths = new Set(manifest.map((f) => f.path));
 const extraInZip = [...zipEntries].filter((p) => !manifestPaths.has(p));

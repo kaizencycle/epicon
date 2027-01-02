@@ -25,3 +25,7 @@ The GitHub Action **passed structural checks** while the receipt content was exp
 - Do not fabricate cycle numbers or ledger identities in automation.
 
 Track as a separate GitHub issue when authorized.
+
+## Guard Space round-3 note (2027-01-02)
+
+The HF intent **builder** briefly manufactured `anchor-a` / `anchor-b` when fewer than two anchors were supplied; fixed in `8090d4b` — builder now requires complete user evidence and never injects synthetic anchors or counterfactuals. Shared `guard-core` semantics unchanged.

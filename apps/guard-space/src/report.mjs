@@ -39,7 +39,7 @@ export function buildExportJson({ result, meta, detailed = false }) {
       'User-supplied paths; no GitHub file evidence',
       'Device clock used for expiry',
       'No justification_hash in preview exports',
-      'Default export omits epicon_id, ledger_id, scope labels, PR prose, and redacts quoted values in diagnostics',
+      'Default export omits epicon_id, ledger_id, scope labels, PR prose, and uses structured diagnostic codes only',
     ],
   };
   if (detailed) {

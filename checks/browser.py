@@ -44,6 +44,12 @@ def smoke_pass(page) -> None:
     page.locator("#verdict-pill .status-PASS[data-verdict-status='PASS']").wait_for(timeout=15000)
 
 
+def smoke_initial_tab_selected(page) -> None:
+    your = page.get_by_role("tab", name="Your PR")
+    if your.get_attribute("aria-selected") != "true":
+        raise AssertionError('Your PR tab must have aria-selected="true" on first load')
+
+
 def smoke_draft_isolation(page) -> None:
     page.get_by_role("tab", name="Valid core intent (EP-2)").click()
     page.get_by_role("button", name="Run check").click()
@@ -79,6 +85,7 @@ def main() -> int:
                 context = browser.new_context(viewport={"width": width, "height": 900})
                 try:
                     page = prepare_page(context, base)
+                    smoke_initial_tab_selected(page)
                     smoke_quarantine(page)
                     page = prepare_page(context, base)
                     smoke_pass(page)

@@ -1,6 +1,11 @@
-import { VALID_SCOPES } from '../../../packages/guard-core/src/browser.mjs';
+import {
+  VALID_SCOPES,
+  extractIntentBlocks,
+  parseIntent,
+} from '../../../packages/guard-core/src/browser.mjs';
 
 const STRUCTURED_KEY = /^(epicon_id|ledger_id|scope|mode|issued_at|expires_at|justification|counterfactuals)\s*:/i;
+const FENCE = /```/;
 
 /**
  * Collapse multiline / fence injection in scalar intent fields.
@@ -17,9 +22,36 @@ export function sanitizeScalarField(raw) {
     .trim();
 }
 
+/**
+ * Normalize a bullet line: strip list markers and surrounding whitespace.
+ * @param {string} rawLine
+ */
+export function normalizeBulletEntry(rawLine) {
+  return String(rawLine ?? '')
+    .trim()
+    .replace(/^-+\s*/, '')
+    .trim();
+}
+
+/** @param {string} normalized */
+export function isMeaningfulBullet(normalized) {
+  if (!normalized) return false;
+  if (/^-+$/.test(normalized)) return false;
+  return true;
+}
+
 /** One anchor or counterfactual per line — preserve user text, do not inject defaults. */
 export function parseBulletLines(raw, { section = 'anchor' } = {}) {
-  const lines = String(raw ?? '').split('\n');
+  const body = String(raw ?? '');
+  if (FENCE.test(body)) {
+    return {
+      ok: false,
+      message:
+        'Markdown code fences (```) are not allowed in evidence lists — they break the surrounding intent block.',
+    };
+  }
+
+  const lines = body.split('\n');
   const items = [];
   for (const rawLine of lines) {
     const line = rawLine.trim();
@@ -30,7 +62,14 @@ export function parseBulletLines(raw, { section = 'anchor' } = {}) {
       }
       continue;
     }
-    items.push(line.replace(/^-+\s*/, '').trim());
+    const normalized = normalizeBulletEntry(line);
+    if (!isMeaningfulBullet(normalized)) {
+      return {
+        ok: false,
+        message: 'Empty or dash-only bullet lines are not valid evidence — provide substantive text.',
+      };
+    }
+    items.push(normalized);
   }
   return { ok: true, items };
 }
@@ -38,6 +77,43 @@ export function parseBulletLines(raw, { section = 'anchor' } = {}) {
 function requireNonEmpty(label, value) {
   if (!value) {
     return { ok: false, message: `${label} is required before generating an intent block.` };
+  }
+  return { ok: true };
+}
+
+/**
+ * @param {string} inner
+ * @param {object} expected
+ */
+export function verifyIntentRoundTrip(inner, expected) {
+  const blocks = extractIntentBlocks(wrapIntentBlock(inner));
+  if (blocks.length !== 1) {
+    return {
+      ok: false,
+      message: `Generated declaration must produce exactly one intent block (found ${blocks.length}).`,
+    };
+  }
+  const parsed = parseIntent(blocks[0]);
+  const anchors = parsed.justification.ANCHORS_LIST ?? [];
+  if (anchors.length < 2) {
+    return {
+      ok: false,
+      message: 'Parser round-trip failed — ANCHORS were truncated. Remove fences or structured keys from evidence.',
+    };
+  }
+  if (parsed.counterfactuals.length < 1) {
+    return { ok: false, message: 'Parser round-trip failed — counterfactuals were truncated.' };
+  }
+  if (parsed.fields.epicon_id !== expected.epicon_id) {
+    return { ok: false, message: 'Parser round-trip failed — epicon_id mismatch.' };
+  }
+  if (parsed.fields.ledger_id !== expected.ledger_id) {
+    return { ok: false, message: 'Parser round-trip failed — ledger_id mismatch.' };
+  }
+  for (let i = 0; i < expected.anchors.length; i++) {
+    if (anchors[i] !== expected.anchors[i]) {
+      return { ok: false, message: 'Parser round-trip failed — anchor text mismatch.' };
+    }
   }
   return { ok: true };
 }
@@ -82,7 +158,7 @@ export function buildIntentMarkdown(f) {
   if (anchorParse.items.length < 2) {
     return {
       ok: false,
-      message: `At least two independent ANCHORS are required (found ${anchorParse.items.length}). The preview will not invent evidence.`,
+      message: `At least two non-empty ANCHORS are required (found ${anchorParse.items.length}). The preview will not invent evidence.`,
     };
   }
 
@@ -91,7 +167,7 @@ export function buildIntentMarkdown(f) {
   if (counterParse.items.length < 1) {
     return {
       ok: false,
-      message: 'At least one counterfactual line is required. The preview will not invent reversal conditions.',
+      message: 'At least one non-empty counterfactual line is required. The preview will not invent reversal conditions.',
     };
   }
 
@@ -112,6 +188,13 @@ export function buildIntentMarkdown(f) {
     'counterfactuals:',
     ...counterParse.items.map((c) => `  - ${c}`),
   ].join('\n');
+
+  const roundTrip = verifyIntentRoundTrip(inner, {
+    epicon_id,
+    ledger_id,
+    anchors: anchorParse.items,
+  });
+  if (!roundTrip.ok) return roundTrip;
 
   return { ok: true, inner };
 }

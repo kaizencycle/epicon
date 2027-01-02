@@ -38,7 +38,7 @@ Parity compares the Node Action validator with the browser preview entry on shar
 
 ## Known core follow-up
 
-Structural validation does not prove ledger legitimacy. See [placeholder-ledger-receipt.md](./guard-core-followups/placeholder-ledger-receipt.md).
+Structural validation does not prove ledger legitimacy. See [placeholder-ledger-receipt.md](./guard-core-followups/placeholder-ledger-receipt.md) and [guard-ledger-identity.md](./guard-ledger-identity.md) (who issues `ledger_id`, Mobius vs independent use).
 
 ## Limits
 

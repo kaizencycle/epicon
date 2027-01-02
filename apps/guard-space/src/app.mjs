@@ -99,7 +99,10 @@ function setTabHighlight(id) {
 }
 
 function selectTab(id) {
-  if (id === state.activeTab) return;
+  if (id === state.activeTab) {
+    setTabHighlight(id);
+    return;
+  }
   const previousTab = state.activeTab;
 
   if (id === 'your') {

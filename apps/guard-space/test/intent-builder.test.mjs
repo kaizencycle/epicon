@@ -1,8 +1,18 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { parseIntent, validatePreviewRequest } from '../../../packages/guard-core/src/browser.mjs';
-import { buildIntentMarkdown, mergeIntentIntoBody, wrapIntentBlock } from '../src/intent-builder.mjs';
+import {
+  extractIntentBlocks,
+  parseIntent,
+  validatePreviewRequest,
+} from '../../../packages/guard-core/src/browser.mjs';
+import {
+  buildIntentMarkdown,
+  mergeIntentIntoBody,
+  normalizeBulletEntry,
+  parseBulletLines,
+  wrapIntentBlock,
+} from '../src/intent-builder.mjs';
 
 const baseFields = {
   epicon_id: 'EPICON_C-543_CORE_build_v1',
@@ -47,7 +57,17 @@ describe('intent builder', () => {
   it('rejects fewer than two anchors without inventing evidence', () => {
     const built = buildIntentMarkdown({ ...baseFields, anchors: 'only-one-genuine-anchor' });
     assert.equal(built.ok, false);
-    assert.match(built.message, /two independent ANCHORS/);
+    assert.match(built.message, /two non-empty ANCHORS/);
+  });
+
+  it('rejects dash-only and empty bullet evidence', () => {
+    assert.equal(normalizeBulletEntry('-'), '');
+    const dashOnly = parseBulletLines('-\n--\n   -   ', { section: 'anchor' });
+    assert.equal(dashOnly.ok, false);
+    const twoDashes = buildIntentMarkdown({ ...baseFields, anchors: '-\n-' });
+    assert.equal(twoDashes.ok, false);
+    const oneRealOneDash = buildIntentMarkdown({ ...baseFields, anchors: 'real anchor\n-' });
+    assert.equal(oneRealOneDash.ok, false);
   });
 
   it('retains user anchors verbatim in generated block', () => {
@@ -59,6 +79,25 @@ describe('intent builder', () => {
     assert.ok(built.inner.includes('first genuine anchor'));
     assert.ok(built.inner.includes('second genuine anchor'));
     assert.ok(!built.inner.includes('anchor-a'));
+  });
+
+  it('rejects markdown fences inside evidence lists', () => {
+    const fences = buildIntentMarkdown({
+      ...baseFields,
+      anchors: 'good anchor one\n```intent\nevidence: truncated',
+    });
+    assert.equal(fences.ok, false);
+    assert.match(fences.message, /fences/);
+  });
+
+  it('round-trips through canonical parser with exactly one intent block', () => {
+    const built = buildIntentMarkdown(baseFields);
+    assert.equal(built.ok, true);
+    const blocks = extractIntentBlocks(wrapIntentBlock(built.inner));
+    assert.equal(blocks.length, 1);
+    const { justification, counterfactuals } = parseIntent(blocks[0]);
+    assert.equal(justification.ANCHORS_LIST?.length, 2);
+    assert.equal(counterfactuals.length, 1);
   });
 
   it('rejects empty counterfactual list without synthetic default', () => {

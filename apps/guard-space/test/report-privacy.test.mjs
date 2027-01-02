@@ -2,12 +2,22 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { validatePreviewRequest } from '../../../packages/guard-core/src/browser.mjs';
-import { assertDefaultExportPrivacy, buildExportJson } from '../src/report.mjs';
+import { sanitizeDiagnosticLine } from '../src/export-sanitize.mjs';
+import { assertDefaultExportPrivacy, assertExportExcludes, buildExportJson } from '../src/report.mjs';
+
+const SAMPLE_ID = 'PRIVATE-SAMPLE-ID-7f3a';
 
 describe('export privacy', () => {
-  it('default export omits ledger fields and prose diagnostics', () => {
+  it('sanitizes quoted identifiers in error lines', () => {
+    const line = `Malformed epicon_id "${SAMPLE_ID}". Expected EPICON_C-<cycle>_<SCOPE>_<slug>_v<N>.`;
+    const out = sanitizeDiagnosticLine(line, false);
+    assert.ok(!out.includes(SAMPLE_ID));
+    assert.ok(out.includes('[redacted]'));
+  });
+
+  it('default export omits ledger fields and echoes of malformed ids', () => {
     const prBody = `\`\`\`intent
-epicon_id: EPICON_C-151_CORE_secret_v1
+epicon_id: ${SAMPLE_ID}
 ledger_id: secret-actor:real-id
 scope: core
 mode: normal
@@ -35,8 +45,7 @@ counterfactuals:
       detailed: false,
     });
     assertDefaultExportPrivacy(json, false);
-    assert.ok(!JSON.stringify(json).includes('secret-actor'));
-    assert.ok(!JSON.stringify(json).includes('proprietary reasoning'));
+    assertExportExcludes(json, [SAMPLE_ID, 'secret-actor', 'proprietary reasoning']);
   });
 
   it('detailed export may include identity fields with warning', () => {
@@ -51,7 +60,7 @@ counterfactuals:
       errors: [],
       warnings: [],
       notices: [],
-      epicon_id: 'EPICON_C-151_X',
+      epicon_id: 'EPICON_C-543_X',
       ledger_id: 'actor:1',
       intentBlockCount: 1,
     };
@@ -62,5 +71,6 @@ counterfactuals:
     });
     assert.ok(json.privacy_warning);
     assert.equal(json.diagnostics.ledger_id, 'actor:1');
+    assert.ok(JSON.stringify(json).includes('actor:1'));
   });
 });

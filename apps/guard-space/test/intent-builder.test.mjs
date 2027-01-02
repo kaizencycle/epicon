@@ -1,22 +1,22 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { parseIntent } from '../../../packages/guard-core/src/browser.mjs';
-import { buildIntentMarkdown, mergeIntentIntoBody } from '../src/intent-builder.mjs';
+import { parseIntent, validatePreviewRequest } from '../../../packages/guard-core/src/browser.mjs';
+import { buildIntentMarkdown, mergeIntentIntoBody, wrapIntentBlock } from '../src/intent-builder.mjs';
 
 const baseFields = {
-  epicon_id: 'EPICON_C-151_CORE_build_v1',
+  epicon_id: 'EPICON_C-543_CORE_build_v1',
   ledger_id: 'operator:preview',
   scope: 'core',
   mode: 'normal',
   issued_at: '2026-01-01T00:00:00Z',
   expires_at: '2026-12-31T00:00:00Z',
-  values: 'v',
-  reasoning: 'r',
-  anchors: 'anchor-a\nanchor-b',
-  boundaries: 'b',
-  counterfactual: 'c',
-  counterfactuals: 'revert',
+  values: 'values text',
+  reasoning: 'reasoning text',
+  anchors: 'genuine anchor one\ngenuine anchor two',
+  boundaries: 'boundaries text',
+  counterfactual: 'counterfactual text',
+  counterfactuals: 'revert if wrong',
 };
 
 describe('intent builder', () => {
@@ -32,7 +32,7 @@ describe('intent builder', () => {
   it('does not let reasoning inject scope field', () => {
     const built = buildIntentMarkdown({
       ...baseFields,
-      reasoning: 'note\nscope: docs',
+      reasoning: 'note scope: docs end',
     });
     assert.equal(built.ok, true);
     const { fields } = parseIntent(built.inner);
@@ -42,5 +42,57 @@ describe('intent builder', () => {
   it('rejects missing required builder fields', () => {
     const built = buildIntentMarkdown({ ...baseFields, ledger_id: '' });
     assert.equal(built.ok, false);
+  });
+
+  it('rejects fewer than two anchors without inventing evidence', () => {
+    const built = buildIntentMarkdown({ ...baseFields, anchors: 'only-one-genuine-anchor' });
+    assert.equal(built.ok, false);
+    assert.match(built.message, /two independent ANCHORS/);
+  });
+
+  it('retains user anchors verbatim in generated block', () => {
+    const built = buildIntentMarkdown({
+      ...baseFields,
+      anchors: 'first genuine anchor\nsecond genuine anchor',
+    });
+    assert.equal(built.ok, true);
+    assert.ok(built.inner.includes('first genuine anchor'));
+    assert.ok(built.inner.includes('second genuine anchor'));
+    assert.ok(!built.inner.includes('anchor-a'));
+  });
+
+  it('rejects empty counterfactual list without synthetic default', () => {
+    const built = buildIntentMarkdown({ ...baseFields, counterfactuals: '' });
+    assert.equal(built.ok, false);
+  });
+
+  it('builder refuses to compile a one-anchor declaration', () => {
+    const built = buildIntentMarkdown({ ...baseFields, anchors: 'lone anchor\n' });
+    assert.equal(built.ok, false);
+  });
+
+  it('engine warns on one anchor but builder never fabricates a second', () => {
+    const manual = wrapIntentBlock(`epicon_id: ${baseFields.epicon_id}
+ledger_id: ${baseFields.ledger_id}
+scope: core
+mode: normal
+issued_at: ${baseFields.issued_at}
+expires_at: ${baseFields.expires_at}
+justification:
+  VALUES INVOKED: x
+  REASONING: x
+  ANCHORS:
+    - lone-real-anchor
+  BOUNDARIES: x
+  COUNTERFACTUAL: x
+counterfactuals:
+  - revert`);
+    const r = validatePreviewRequest({
+      prBody: manual,
+      changedFiles: ['src/evaluate.py'],
+      now: Date.parse('2026-06-01T00:00:00Z'),
+    });
+    assert.ok(r.warnings.some((w) => w.includes('Only 1 anchor')));
+    assert.equal(buildIntentMarkdown({ ...baseFields, anchors: 'lone-real-anchor' }).ok, false);
   });
 });

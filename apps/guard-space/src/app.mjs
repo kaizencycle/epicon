@@ -92,29 +92,40 @@ function confirmReplace() {
   );
 }
 
-function selectTab(id) {
-  savePersonalDraft();
-  invalidateVerdict();
-  state.activeTab = id;
+function setTabHighlight(id) {
   for (const btn of el.exampleTabs.querySelectorAll('button')) {
     btn.setAttribute('aria-selected', btn.dataset.tabId === id ? 'true' : 'false');
   }
+}
+
+function selectTab(id) {
+  if (id === state.activeTab) return;
+  const previousTab = state.activeTab;
+
   if (id === 'your') {
+    savePersonalDraft();
+    invalidateVerdict();
+    state.activeTab = 'your';
+    setTabHighlight('your');
     loadPersonalDraft();
     el.exampleDesc.textContent = '';
     return;
   }
+
+  savePersonalDraft();
   const ex = state.examples.find((e) => e.id === id);
   if (!ex) return;
   if (!confirmReplace()) {
-    selectTab('your');
+    setTabHighlight(previousTab);
     return;
   }
+  invalidateVerdict();
+  state.activeTab = id;
+  setTabHighlight(id);
   el.prBody.value = ex.prBody;
   el.paths.value = ex.paths;
   el.exampleDesc.textContent = ex.description;
   updateBodyHint();
-  invalidateVerdict();
 }
 
 function renderTabs() {
@@ -347,7 +358,7 @@ function downloadReport() {
   const now = Date.now();
   const expires = result.expires_at ? Date.parse(result.expires_at) : NaN;
   if (!Number.isNaN(expires) && now > expires) {
-    announce('Intent expired at current clock — export reflects FAIL_CLOSED');
+    announce(`Authority expired at current clock — export verdict: ${result.status}`);
   }
 
   const json = buildExportJson({
@@ -382,11 +393,17 @@ async function loadBuildMeta() {
   }
 }
 
+function clearBuilderPreview() {
+  el.intentPreview.hidden = true;
+  el.intentPreview.textContent = '';
+}
+
 function runBuilder() {
   showBuilderError('');
   const built = buildIntentMarkdown(readFormFields());
   if (!built.ok) {
     showBuilderError(built.message);
+    clearBuilderPreview();
     return null;
   }
   return built.inner;

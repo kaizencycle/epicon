@@ -1,0 +1,479 @@
+[
+  {
+    "id": "no-intent-docs-guide-md",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "",
+    "paths": [
+      "docs/guide.md"
+    ]
+  },
+  {
+    "id": "valid-docs-guide-md",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "docs/guide.md"
+    ]
+  },
+  {
+    "id": "no-intent-README-md",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "",
+    "paths": [
+      "README.md"
+    ]
+  },
+  {
+    "id": "valid-README-md",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "README.md"
+    ]
+  },
+  {
+    "id": "no-intent-src-evaluate-py",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "",
+    "paths": [
+      "src/evaluate.py"
+    ]
+  },
+  {
+    "id": "valid-src-evaluate-py",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py"
+    ]
+  },
+  {
+    "id": "no-intent-packages-foo-index-ts",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "",
+    "paths": [
+      "packages/foo/index.ts"
+    ]
+  },
+  {
+    "id": "valid-packages-foo-index-ts",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "packages/foo/index.ts"
+    ]
+  },
+  {
+    "id": "no-intent-schemas-model-json",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "",
+    "paths": [
+      "schemas/model.json"
+    ]
+  },
+  {
+    "id": "valid-schemas-model-json",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "schemas/model.json"
+    ]
+  },
+  {
+    "id": "no-intent-docs-specs-decision-md",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "",
+    "paths": [
+      "docs/specs/decision.md"
+    ]
+  },
+  {
+    "id": "valid-docs-specs-decision-md",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "docs/specs/decision.md"
+    ]
+  },
+  {
+    "id": "no-intent--github-workflows-eval-yml",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "",
+    "paths": [
+      ".github/workflows/eval.yml"
+    ]
+  },
+  {
+    "id": "valid--github-workflows-eval-yml",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      ".github/workflows/eval.yml"
+    ]
+  },
+  {
+    "id": "no-intent-mystery-unknown-dat",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "",
+    "paths": [
+      "mystery/unknown.dat"
+    ]
+  },
+  {
+    "id": "valid-mystery-unknown-dat",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "mystery/unknown.dat"
+    ]
+  },
+  {
+    "id": "no-intent-apps-terminal-route-ts",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "",
+    "paths": [
+      "apps/terminal/route.ts"
+    ]
+  },
+  {
+    "id": "valid-apps-terminal-route-ts",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "apps/terminal/route.ts"
+    ]
+  },
+  {
+    "id": "no-intent-infra-deploy-yaml",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "",
+    "paths": [
+      "infra/deploy.yaml"
+    ]
+  },
+  {
+    "id": "valid-infra-deploy-yaml",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "infra/deploy.yaml"
+    ]
+  },
+  {
+    "id": "accept-missing-ep2",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "",
+    "paths": [
+      "src/evaluate.py"
+    ]
+  },
+  {
+    "id": "accept-docs-backfill",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "text",
+    "paths": [
+      "docs/guide.md"
+    ]
+  },
+  {
+    "id": "accept-valid-core",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py"
+    ]
+  },
+  {
+    "id": "accept-expired-ci",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: ci\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-01-01T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      ".github/workflows/eval.yml"
+    ]
+  },
+  {
+    "id": "accept-specs-no-intent",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "x",
+    "paths": [
+      "docs/specs/decision.md"
+    ]
+  },
+  {
+    "id": "accept-readme-unknown",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "x",
+    "paths": [
+      "README.md",
+      "mystery/unknown.dat"
+    ]
+  },
+  {
+    "id": "accept-divergence",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py",
+      "schemas/model.json"
+    ]
+  },
+  {
+    "id": "multi-block",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```\n\n```intent\nepicon_id: EPICON_C-151_CORE_parity_v2\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py"
+    ]
+  },
+  {
+    "id": "legacy-author",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nauthor: legacy-user\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py"
+    ]
+  },
+  {
+    "id": "future-issued",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-12-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py"
+    ]
+  },
+  {
+    "id": "single-anchor",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py"
+    ]
+  },
+  {
+    "id": "empty-body",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "",
+    "paths": []
+  },
+  {
+    "id": "null-paths-unclassifiable",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": null
+  },
+  {
+    "id": "incomplete-files",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py"
+    ],
+    "changedFilesComplete": false
+  },
+  {
+    "id": "emergency-mode",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: emergency\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py"
+    ]
+  },
+  {
+    "id": "standard-legacy-mode",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: standard\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py"
+    ]
+  },
+  {
+    "id": "bad-epicon-id",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: BAD_ID\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py"
+    ]
+  },
+  {
+    "id": "missing-counterfactuals",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\n\n```",
+    "paths": [
+      "src/evaluate.py"
+    ]
+  },
+  {
+    "id": "scope-docs",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: docs\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py",
+      "docs/guide.md"
+    ]
+  },
+  {
+    "id": "scope-ci",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: ci\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py",
+      "docs/guide.md"
+    ]
+  },
+  {
+    "id": "scope-infra",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: infra\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py",
+      "docs/guide.md"
+    ]
+  },
+  {
+    "id": "scope-specs",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: specs\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py",
+      "docs/guide.md"
+    ]
+  },
+  {
+    "id": "mix-0",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "docs/a.md",
+      "packages/b/c.ts"
+    ]
+  },
+  {
+    "id": "mix-no-intent-0",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "",
+    "paths": [
+      "docs/a.md",
+      "packages/b/c.ts"
+    ]
+  },
+  {
+    "id": "mix-1",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "README.md",
+      "schemas/x.json"
+    ]
+  },
+  {
+    "id": "mix-no-intent-1",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "",
+    "paths": [
+      "README.md",
+      "schemas/x.json"
+    ]
+  },
+  {
+    "id": "mix-2",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/a.js",
+      ".github/workflows/ci.yml"
+    ]
+  },
+  {
+    "id": "mix-no-intent-2",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "",
+    "paths": [
+      "src/a.js",
+      ".github/workflows/ci.yml"
+    ]
+  },
+  {
+    "id": "mix-3",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "labs/exp/run.mjs",
+      "sentinels/agent.yml"
+    ]
+  },
+  {
+    "id": "mix-no-intent-3",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "",
+    "paths": [
+      "labs/exp/run.mjs",
+      "sentinels/agent.yml"
+    ]
+  },
+  {
+    "id": "utc-midnight",
+    "now": "2026-06-15T00:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py"
+    ]
+  },
+  {
+    "id": "utc-midnight-expired",
+    "now": "2026-06-15T00:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-06-14T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py"
+    ]
+  },
+  {
+    "id": "utc-end-day",
+    "now": "2026-06-15T23:59:59Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py"
+    ]
+  },
+  {
+    "id": "utc-end-day-expired",
+    "now": "2026-06-15T23:59:59Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-06-14T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py"
+    ]
+  },
+  {
+    "id": "unicode-prose",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: 路径 · emoji 🛡 · quotes \"yes\"\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "src/evaluate.py"
+    ]
+  },
+  {
+    "id": "workflow-plus-core",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: ci\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      ".github/workflows/epicon-guard.yml",
+      "src/validate.mjs"
+    ]
+  },
+  {
+    "id": "rename-both-paths",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "docs/old.md",
+      "docs/new.md"
+    ]
+  },
+  {
+    "id": "long-path",
+    "now": "2026-06-15T12:00:00Z",
+    "prBody": "```intent\nepicon_id: EPICON_C-151_CORE_parity_v1\nledger_id: tester\nscope: core\nmode: normal\nissued_at: 2026-01-01T00:00:00Z\nexpires_at: 2026-12-31T00:00:00Z\njustification:\n  VALUES INVOKED: parity\n  REASONING: parity\n  ANCHORS:\n    - a\n    - b\n  BOUNDARIES: parity\n  COUNTERFACTUAL: parity\ncounterfactuals:\n  - revert\n\n```",
+    "paths": [
+      "packages/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/index.mjs"
+    ]
+  }
+]

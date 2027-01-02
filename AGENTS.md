@@ -6,10 +6,9 @@ EPICON Guard is a **zero-dependency GitHub Action** (a composite action defined 
 `action.yml`). The shipped product is the validator `src/validate.mjs` (plain ESM,
 Node ≥ 20, no runtime deps). Everything else is context around it:
 
-- `packages/*` are **README-only stubs** ("Coming Soon") — they have no `package.json`
-  and no code. Turborepo therefore finds **0 packages**, so `npm test`, `npm run lint`,
-  `npm run type-check`, and `npm run build` all succeed trivially with "0 packages"
-  (they are effectively no-ops today). Do not expect them to run real work.
+- `packages/guard-core/` is the **shared validation engine** (GitHub Action + HF preview).
+  Other `packages/*` may still be README-only stubs unless they ship a `package.json`.
+- `apps/guard-space/` builds the static Hugging Face preview (`npm run build:guard-space`).
 - `website/` is a static GitHub Pages landing page (plain HTML/CSS, no build step).
 
 ### Real commands (what actually verifies the product)

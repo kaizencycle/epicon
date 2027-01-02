@@ -46,3 +46,4 @@ Thumbs.db
 *.key
 *.pem
 .env.secret
+.venv/

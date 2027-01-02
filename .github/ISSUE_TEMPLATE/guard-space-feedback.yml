@@ -1,0 +1,36 @@
+name: Guard Space feedback
+description: Report a Hugging Face preview issue with a synthetic reproduction
+title: "[guard-space] "
+labels: ["guard-space"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use **synthetic** PR bodies and paths only — do not paste real ledger identities or proprietary prose.
+  - type: input
+    id: revision
+    attributes:
+      label: Build revision
+      description: From build-info.json or Space footer
+      placeholder: e.g. 00795db
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: PR body + paths that trigger the issue
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected verdict (status + tier)
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual verdict
+    validations:
+      required: true

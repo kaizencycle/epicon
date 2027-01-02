@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { sha256HexPolicyObject } from './digest.mjs';
 
 import { DEFAULT_POLICY } from './default-policy.mjs';
 
@@ -76,8 +76,7 @@ export function validatePolicyStructure(policy) {
 }
 
 export function hashPolicyObject(policy) {
-  const normalized = JSON.stringify(policy);
-  return createHash('sha256').update(normalized).digest('hex');
+  return sha256HexPolicyObject(policy);
 }
 
 function builtinProvenance(policyPath) {

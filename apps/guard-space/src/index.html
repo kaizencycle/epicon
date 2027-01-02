@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors https://huggingface.co https://*.hf.space;"
+    />
+    <title>EPICON Guard · Pull request intent preview</title>
+    <meta
+      name="description"
+      content="Check the reason, scope and expiry of a proposed change before review."
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>EPICON Guard · Pull request intent preview</h1>
+      <p>
+        Check the reason, scope and expiry of a proposed change before review. Install the
+        <a href="https://github.com/kaizencycle/epicon/blob/main/docs/developer/INSTALLATION.md"
+          >GitHub Action</a
+        >
+        or
+        <a href="https://github.com/kaizencycle/epicon/issues/new/choose">report feedback</a>.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="panel" aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading">Inputs</h2>
+        <h3 class="hint">Illustrative examples</h3>
+        <div class="tablist" role="tablist" aria-label="Sample cases" id="example-tabs"></div>
+        <p class="hint" id="example-desc"></p>
+
+        <div role="tabpanel" id="panel-your">
+          <h3 class="hint">Your PR (draft — kept in memory only)</h3>
+          <label for="pr-body">Pull request body (include <code>```intent</code> block)</label>
+          <textarea id="pr-body" class="mono" rows="10" spellcheck="false"></textarea>
+          <p class="hint" id="body-bytes-hint"></p>
+
+          <label for="paths">Changed paths (one per line; include both sides of renames)</label>
+          <textarea id="paths" class="mono" rows="6" spellcheck="false"></textarea>
+          <p class="hint">UI limit: 1,000 paths × 512 characters. Action body limit: 65,536 UTF-8 bytes.</p>
+          <p class="input-error" id="input-error" hidden></p>
+
+          <details>
+            <summary>Intent block builder</summary>
+            <label for="f-epicon-id">epicon_id</label>
+            <input id="f-epicon-id" />
+            <label for="f-ledger-id">ledger_id</label>
+            <input id="f-ledger-id" />
+            <label for="f-scope">scope</label>
+            <select id="f-scope">
+              <option value="core">core</option>
+              <option value="docs">docs</option>
+              <option value="ci">ci</option>
+              <option value="infra">infra</option>
+              <option value="sentinels">sentinels</option>
+              <option value="labs">labs</option>
+              <option value="specs">specs</option>
+            </select>
+            <label for="f-mode">mode</label>
+            <select id="f-mode">
+              <option value="normal">normal</option>
+              <option value="emergency">emergency</option>
+            </select>
+            <label for="f-issued">issued_at (ISO 8601)</label>
+            <input id="f-issued" />
+            <label for="f-expires">expires_at (ISO 8601)</label>
+            <input id="f-expires" />
+            <label for="f-values">VALUES INVOKED</label>
+            <textarea id="f-values" rows="2"></textarea>
+            <label for="f-reasoning">REASONING</label>
+            <textarea id="f-reasoning" rows="2"></textarea>
+            <label for="f-anchors">ANCHORS (one per line)</label>
+            <textarea id="f-anchors" rows="3"></textarea>
+            <label for="f-boundaries">BOUNDARIES</label>
+            <textarea id="f-boundaries" rows="2"></textarea>
+            <label for="f-counterfactual">COUNTERFACTUAL</label>
+            <textarea id="f-counterfactual" rows="2"></textarea>
+            <label for="f-counterfactuals">counterfactuals list (one per line)</label>
+            <textarea id="f-counterfactuals" rows="2"></textarea>
+            <div class="actions">
+              <button type="button" class="secondary" id="btn-preview-intent">Preview block</button>
+              <button type="button" class="secondary" id="btn-insert-intent">Replace first block</button>
+            </div>
+            <p class="input-error" id="builder-error" hidden></p>
+            <pre id="intent-preview" class="hint mono" hidden></pre>
+          </details>
+
+          <div class="actions">
+            <button type="button" class="primary" id="btn-run">Run check</button>
+            <button type="button" class="secondary" id="btn-clear">Clear / reset</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="builder-heading">
+        <h2 id="builder-heading">Quick notes</h2>
+        <ul class="list-compact">
+          <li>Examples are labeled illustrative — not real receipts.</li>
+          <li>Warnings stay visible even when a structural check passes (e.g. scope divergence).</li>
+          <li>Human review is still required for merges; this tool does not certify safety.</li>
+        </ul>
+        <p class="hint" id="build-meta"></p>
+      </section>
+
+      <section class="panel verdict-panel" aria-labelledby="verdict-heading" id="verdict-section" hidden>
+        <h2 id="verdict-heading">Verdict <span id="verdict-pill"></span></h2>
+        <div id="verdict-body"></div>
+        <blockquote>
+          This preview uses the built-in policy, the paths you enter and your device clock. It cannot
+          verify complete GitHub evidence, policy overrides, identity or permission to merge. Run EPICON
+          Guard on the pull request for the repository result.
+        </blockquote>
+        <div class="actions">
+          <button type="button" class="secondary" id="btn-copy-intent">Copy intent block</button>
+          <button type="button" class="secondary" id="btn-download">Download JSON report</button>
+          <label class="hint"
+            ><input type="checkbox" id="export-detailed" /> Detailed export (privacy warning)</label
+          >
+        </div>
+      </section>
+    </main>
+
+    <div id="live-status" class="live-region" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="assets/app.js"></script>
+  </body>
+</html>

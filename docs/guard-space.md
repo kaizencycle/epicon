@@ -46,6 +46,7 @@ Structural validation does not prove ledger legitimacy. See [placeholder-ledger-
 - User-supplied paths; no token, no GitHub file pagination checks.
 - Device clock drives expiry.
 - No `justification_hash` in preview exports.
+- **Anchor count ≠ independence:** the builder requires two non-empty anchors but does **not** verify they are distinct witnesses ([independent-anchor-evidence.md](./guard-core-followups/independent-anchor-evidence.md)).
 
 ## Rollback
 
